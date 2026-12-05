@@ -14,7 +14,7 @@ return {
 				yaml = { "yamlfmt" },
 			},
 			format_on_save = {
-				timeout_ms = 500,
+				timeout_ms = 1000,
 				lsp_format = "fallback",
 			},
 			notify_on_error = true,

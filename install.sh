@@ -2,7 +2,6 @@
 
 set -euo pipefail
 
-VAGRANT_PLUGINS=('vagrant-qemu')
 BREW_DIR=/opt/homebrew/bin
 HEREROCKS_DIR=${HOME}/.local/share/nvim/lazy-rocks/hererocks/bin
 
@@ -22,7 +21,7 @@ brew upgrade
 brew bundle
 
 # MacOS Container
-APPLE_CONTAINER_VERSION=1.2.0
+APPLE_CONTAINER_VERSION=1.7.1
 wget -O container.pkg https://github.com/apple/container/releases/download/${APPLE_CONTAINER_VERSION}/container-${APPLE_CONTAINER_VERSION}-installer-signed.pkg
 sudo installer -pkg container.pkg -target /
 /usr/local/bin/update-container.sh
@@ -30,11 +29,6 @@ rm -rf container.pkg
 
 # Create dirs
 mkdir -p ${HOME}/.local/bin ${HOME}/.config
-
-# Vagrant
-for vagrant_plugin in ${VAGRANT_PLUGINS[@]}; do
-  vagrant plugin install $vagrant_plugin;
-done
 
 # Override .config & .bash_profile
 cp -R ./.bash_profile ./.config ${HOME}/
@@ -50,3 +44,13 @@ mkdir -p ${HOME}/.tmux/plugins ${HOME}/.config/tmux/plugins/tmux-plugins/ ${HOME
 git clone git@github.com:tmux-plugins/tmux-cpu.git ${HOME}/.config/tmux/plugins/tmux-plugins/tmux-cpu
 git clone git@github.com:tmux-plugins/tmux-battery.git ${HOME}/.config/tmux/plugins/tmux-plugins/tmux-battery
 git clone -b v2.1.3 git@github.com:catppuccin/tmux.git ${HOME}/.config/tmux/plugins/catppuccin/tmux
+
+# Pull Ollama Models
+OLLAMA_MODELS=("qwen3.8:27b", "qwen4:latest")
+brew services start ollama
+for model in ${OLLAMA_MODELS[@]}; do
+  ollama pull ${model};
+done
+
+mkdir -p ${HOME}/Documents/repos/github
+cp -R ./pi-skills ${HOME}/Documents/repos/github/

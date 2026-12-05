@@ -5,6 +5,7 @@ vim.opt.paste = false
 vim.opt.number = true
 vim.opt.cursorline = true
 vim.opt.syntax = "on"
+vim.opt.autoread = true
 -- Number of spaces that a <Tab> in the file counts for
 vim.opt.tabstop = 2
 -- Number of spaces that a <Tab> counts for while performing editing operations
@@ -36,3 +37,8 @@ vim.keymap.set("n", "<leader>h", ":nohlsearch<CR>")
 vim.keymap.set("n", "<leader>p", function()
 	vim.opt.paste = not vim.opt.paste:get()
 end)
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+	pattern = "*",
+	command = "checktime",
+})

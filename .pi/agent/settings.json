@@ -1,0 +1,9 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "theme": "dark",
+  "defaultProvider": "ollama",
+  "defaultModel": "qwen4:latest",
+  "skills": [
+    "~/Documents/repos/github/pi-skills"
+  ]
+}
